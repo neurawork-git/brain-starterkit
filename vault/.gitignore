@@ -1,0 +1,9 @@
+# Rohmaterial und Laufzeitzustand bleiben lokal. Nur geprüfte Nodes gehören ins Repo.
+.daily/
+.dream/
+.inject-log/
+.index/
+.promote/
+_vorschlaege/
+.state/
+.scrub-terms

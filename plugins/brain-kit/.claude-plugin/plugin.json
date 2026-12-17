@@ -1,0 +1,10 @@
+{
+  "name": "brain-kit",
+  "version": "1.2.2",
+  "description": "Gedächtnis aus Markdown-Nodes für Claude Code, mit Automatik: passendes Wissen vor jedem Prompt einspielen, Sitzungen am Ende und vor der Kompaktierung sichern, beim ersten Sitzungsstart des Folgetags verdichten, Links nach jedem Schreiben prüfen. Dazu acht Befehle und optional ein SQLite-Index und ein lokaler MCP-Dienst. Erwartet BRAIN_ROOT als absoluten Pfad; ohne die Variable tun die Hooks nichts.",
+  "author": {
+    "name": "Neurawork",
+    "url": "https://github.com/neurawork-git"
+  },
+  "license": "Apache-2.0"
+}

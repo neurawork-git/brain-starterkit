@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "brain-starterkit",
+  "description": "Wissensgraph als Gedächtnis für KI-Assistenten — Konvention, Vault, Befehle, Hooks, Team-Bestand. Das Verfahren, das wir selbst benutzen, in Stufen zum Nachbauen.",
+  "owner": {
+    "name": "Neurawork",
+    "url": "https://github.com/neurawork-git"
+  },
+  "plugins": [
+    {
+      "name": "brain-kit",
+      "source": "./plugins/brain-kit",
+      "description": "Gedächtnis aus Markdown-Nodes für Claude Code: Hooks spielen passendes Wissen vor jedem Prompt ein, sichern Sitzungen, verdichten am Folgetag und prüfen Links; dazu acht Befehle (/primer, /diary, /consolidate, /daily-summary, /dream, /promote, /review, /index) und optional ein SQLite-Index und ein lokaler MCP-Dienst.",
+      "category": "productivity"
+    }
+  ]
+}

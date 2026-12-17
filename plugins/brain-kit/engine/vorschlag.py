@@ -100,7 +100,7 @@ def annehmen(root: Path, slug: str) -> str:
     else:
         ziel = root / ORDNER[typ] / f"{slug}.md"
         ziel.parent.mkdir(parents=True, exist_ok=True)
-    ziel.write_text(text, encoding="utf-8", newline="\n")
+    ziel.write_bytes((text).encode("utf-8"))
     if ablage.exists():
         for kind in ordner.iterdir():
             shutil.move(str(kind), str(ablage / kind.name))

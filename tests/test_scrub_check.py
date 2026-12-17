@@ -31,7 +31,7 @@ def repo(tmp_path) -> Path:
 
 
 def datei(repo: Path, name: str, inhalt: str) -> None:
-    (repo / name).write_text(inhalt, encoding="utf-8", newline="\n")
+    (repo / name).write_bytes((inhalt).encode("utf-8"))
 
 
 def test_sauberer_baum(repo):

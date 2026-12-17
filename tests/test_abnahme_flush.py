@@ -30,9 +30,9 @@ def baue_attrappe(ordner, skript_text=ATTRAPPE):
     ordner.mkdir(parents=True, exist_ok=True)
     py = ordner / "attrappe.py"
     py.write_text(skript_text, encoding="utf-8")
-    (ordner / "claude.cmd").write_text(f'@"{sys.executable}" "{py}" %*\r\n', encoding="utf-8", newline="")
+    (ordner / "claude.cmd").write_bytes((f'@"{sys.executable}" "{py}" %*\r\n').encode("utf-8"))
     sh = ordner / "claude"
-    sh.write_text(f'#!/bin/sh\nexec "{sys.executable}" "{py}" "$@"\n', encoding="utf-8", newline="\n")
+    sh.write_bytes((f'#!/bin/sh\nexec "{sys.executable}" "{py}" "$@"\n').encode("utf-8"))
     sh.chmod(sh.stat().st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
     return ordner
 

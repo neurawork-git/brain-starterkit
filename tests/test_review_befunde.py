@@ -61,9 +61,9 @@ def test_py_sh_startet_ohne_brain_root_kein_python_und_merkt_den_interpreter(tmp
     log = tmp_path / "log.txt"
     fake = tmp_path / "bin"
     fake.mkdir()
-    (fake / "python").write_text(
+    (fake / "python").write_bytes((
         '#!/bin/sh\nif [ "$1" = "-c" ]; then cat >/dev/null; echo probe >> "$LOG"; exit 0; fi\n'
-        'echo run >> "$LOG"\n', encoding="utf-8", newline="\n")
+        'echo run >> "$LOG"\n').encode("utf-8"))
     os.chmod(fake / "python", 0o755)
     env = {**os.environ, "PATH": str(fake) + os.pathsep + os.environ["PATH"], "LOG": str(log)}
     env.pop("BRAIN_ROOT", None)

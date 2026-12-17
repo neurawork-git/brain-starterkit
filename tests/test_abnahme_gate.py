@@ -57,7 +57,7 @@ FORMEN = [
 @braucht_bash
 @pytest.mark.parametrize("zeile", FORMEN)
 def test_gate_findet_jede_form_der_maskierung(repo, zeile):
-    (repo / "a.md").write_text(zeile + "\n", encoding="utf-8", newline="\n")
+    (repo / "a.md").write_bytes((zeile + "\n").encode("utf-8"))
     erg = gate(repo, "unverfaenglich")
     assert erg.returncode == 1 and "SECRET  a.md" in erg.stdout, erg.stdout
 

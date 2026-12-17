@@ -63,9 +63,9 @@ def schreibe_node(ordner: Path, slug: str, *, typ="claim", beschreibung="eine Be
                   rumpf="Text.\n\nVerwandt: [[postgres]]\n") -> Path:
     ordner.mkdir(parents=True, exist_ok=True)
     pfad = ordner / f"{slug}.md"
-    pfad.write_text(
+    pfad.write_bytes((
         f"---\nname: {slug}\ndescription: \"{beschreibung}\"\ntype: {typ}\n"
-        f"tags: [{tags}]\ndate: {datum}\n{extra}---\n\n{rumpf}", encoding="utf-8", newline="\n")
+        f"tags: [{tags}]\ndate: {datum}\n{extra}---\n\n{rumpf}").encode("utf-8"))
     return pfad
 
 
